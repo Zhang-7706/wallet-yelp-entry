@@ -23,21 +23,26 @@ const REVIEW_FRAGMENTS = [
 
 const REVIEW_LINE = REVIEW_FRAGMENTS.join(' ');
 
+const GATE_MIN = 1;
+const GATE_MAX = 199;
+const OUTPUT_FILENAME = 'entry.txt';
+
 function withinGate(text: string): boolean {
-  return text.length >= 1 && text.length <= 199 && text.trim().length > 0;
+  const trimmed = text.trim();
+  return text.length >= GATE_MIN && text.length <= GATE_MAX && trimmed.length > 0;
 }
 
 function assertWithinGate(text: string): void {
   if (!withinGate(text)) {
     throw new Error(
-      `review is ${text.length} characters; the gate needs 1-199`,
+      `review is ${text.length} characters; the gate needs ${GATE_MIN}-${GATE_MAX}`,
     );
   }
 }
 
 function writeEntryFile(dir: string): void {
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'entry.txt'), REVIEW_LINE, 'utf8');
+  writeFileSync(join(dir, OUTPUT_FILENAME), REVIEW_LINE, 'utf8');
 }
 
 function publishReview(): void {
